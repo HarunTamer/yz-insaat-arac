@@ -1,0 +1,102 @@
+{
+  "modul": "sehim",
+  "baslik": "Kiriş Sehim Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sehim_mm",
+  "birim": "mm",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "malzeme",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Beton",
+        "Çelik"
+      ],
+      "varsayilan": "Çelik"
+    },
+    {
+      "ad": "kesit_tipi",
+      "tip": "kategori",
+      "secenekler": [
+        "Dikdörtgen",
+        "HEA",
+        "IPE",
+        "T-Kesit"
+      ],
+      "varsayilan": "Dikdörtgen"
+    },
+    {
+      "ad": "aciklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.2,
+      "max": 11.9,
+      "medyan": 7.2
+    },
+    {
+      "ad": "yayili_yuk_kNm",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 5.2,
+      "max": 80.0,
+      "medyan": 41.25
+    },
+    {
+      "ad": "noktasal_yuk_kN",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 149.9,
+      "medyan": 58.3
+    },
+    {
+      "ad": "kesit_genislik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.1,
+      "max": 0.4,
+      "medyan": 0.23
+    },
+    {
+      "ad": "kesit_yukseklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.8,
+      "medyan": 0.55
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 4.3721823828803466,
+    "rmse": 8.072433147538629,
+    "r2": 0.919448731594549
+  },
+  "taban": {
+    "mae": 20.985413203125,
+    "rmse": 28.468128484976404,
+    "r2": -0.001800637789919346
+  },
+  "algoritma": "Ridge + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "hedef_donusumu": "log (TransformedTargetRegressor)",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "ridge": {
+      "alpha": 2.5
+    }
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisindeki malzeme, kesit tipi, açıklık, kesit boyutları ve yük aralıklarının dışında kalan uç değerlerde sehimi hatalı tahmin edebilir.",
+    "Kiriş mesnet koşulları, süreklilik, malzeme kusurları veya dinamik/burulma etkileri gibi tabloda yer almayan fiziksel koşullar değiştiğinde model yanıltıcı sonuç verebilir."
+  ],
+  "veri_ozeti": "054b0cfd35f918f7c8d063598b414528b04fa26302862853180cf8caf5d3bdda",
+  "paket_no": 2022232050,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-16"
+}
