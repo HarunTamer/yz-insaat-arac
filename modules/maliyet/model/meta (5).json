@@ -1,0 +1,95 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 306.0,
+      "max": 3498.0,
+      "medyan": 1994.0
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 8.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2020.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "A"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Antalya"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 12697484.57482666,
+    "rmse": 18186415.565076206,
+    "r2": 0.9371644625626758
+  },
+  "taban": {
+    "mae": 59439873.546875,
+    "rmse": 72782327.42828642,
+    "r2": -0.00638230337458312
+  },
+  "algoritma": "Gradient Boosting + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "hedef_donusumu": "log (TransformedTargetRegressor)",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "gradient_boosting": {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "subsample": 0.8,
+      "min_samples_leaf": 5
+    }
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisinde yer almayan uç değerlerde (örneğin çok büyük metrekare, çok yüksek kat sayısı veya veri seti dışındaki inşaat yıllarında) yapılan ekstrapolasyon tahminleri yanıltıcı olabilir.",
+    "Model yalnızca alan, kat sayısı, inşaat yılı, zemin sınıfı ve şehir bilgilerini kullanır; malzeme birim fiyatlarındaki ani değişimler, zemin etüdü/temel detayları, işçilik koşulları veya ruhsat/şantiye kaynaklı ek giderler tahmin sapmasına yol açabilir."
+  ],
+  "veri_ozeti": "47485870ceac4721e58ff535b51d9b0980184957c0b35268d3a15a0d3fa9ca41",
+  "paket_no": 2022232050,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-16"
+}
