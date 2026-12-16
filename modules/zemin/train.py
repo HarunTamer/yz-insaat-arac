@@ -25,22 +25,22 @@ from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
 # ============================================================================
 PARAMETRELER = {
     "lojistik_regresyon": {
-        "C": 1.0,                 # Düzenlileştirme ters katsayısı (küçük değer = daha güçlü düzenlileştirme)
+        "C": 0.4,                 # Düzenlileştirme ters katsayısı (küçük değer = daha güçlü düzenlileştirme)
         "class_weight": "balanced",  # Sınıf dengesizliğinde azınlık/sıvılaşma sınıfına ağırlık verir
-        "max_iter": 1000,         # Yakınsama için azami yineleme sayısı
+        "max_iter": 2000,         # Yakınsama için azami yineleme sayısı
     },
     "rastgele_orman": {
-        "n_estimators": 200,      # Ormandaki karar ağacı sayısı
-        "max_depth": 8,           # Aşırı uyumu sınırlamak için azami ağaç derinliği (None da olabilir)
-        "min_samples_leaf": 2,    # Bir yaprak düğümde bulunması gereken en az örnek sayısı
+        "n_estimators": 300,      # Ormandaki karar ağacı sayısı
+        "max_depth": 6,           # Aşırı uyumu sınırlamak için azami ağaç derinliği (None da olabilir)
+        "min_samples_leaf": 4,    # Bir yaprak düğümde bulunması gereken en az örnek sayısı
         "max_features": "sqrt",   # Her bölünmede değerlendirilecek özellik sayısı
         "class_weight": "balanced",  # Sıvılaşan tabakaların yakalanmasını (recall) destekler
     },
     "gradient_boosting": {
-        "n_estimators": 150,      # Ardışık eklenecek zayıf öğrenici sayısı
-        "learning_rate": 0.05,    # Her ağacın katkısını küçülten öğrenme oranı
+        "n_estimators": 120,      # Ardışık eklenecek zayıf öğrenici sayısı
+        "learning_rate": 0.03,    # Her ağacın katkısını küçülten öğrenme oranı
         "max_depth": 3,           # Her zayıf ağacın derinliği
-        "subsample": 0.8,         # Her ağaçta kullanılacak alt örneklem oranı
+        "subsample": 0.75,         # Her ağaçta kullanılacak alt örneklem oranı
     },
 }
 
