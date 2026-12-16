@@ -1,0 +1,90 @@
+{
+  "modul": "sure",
+  "baslik": "Yapım Süresi Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sure_ay",
+  "birim": "ay",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 300.0,
+      "max": 3499.0,
+      "medyan": 1874.0
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "B"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Antalya"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 1.8471763771286225,
+    "rmse": 2.45108712922774,
+    "r2": 0.881600803670034
+  },
+  "taban": {
+    "mae": 6.04236875,
+    "rmse": 7.137289294722648,
+    "r2": -0.003917110216001385
+  },
+  "algoritma": "Ridge",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "hedef_donusumu": "yok",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "alpha": 1.0
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisinde bulunmayan yeni şehir veya zemin sınıfı değerlerinde tek başına sayısal/kategorik örüntüler yanıltıcı süre tahminleri üretebilir.",
+    "Eğitim veri setindeki alan, kat sayısı veya yapım yılı aralıklarının dışındaki uç projelerde (örneğin çok yüksek katlı ya da çok büyük metrekareli yapılar) tahmin güvenilirliği düşer.",
+    "Şantiye lojistiği, ruhsat gecikmeleri, hava koşulları, malzeme tedariki ve yüklenici kapasitesi gibi tablodaki girdilerde yer almayan saha etkenleri model tarafından dikkate alınmaz."
+  ],
+  "veri_ozeti": "ed2db6ed45263dc2596dbbcc98383f96f39e4d7e8327f850fe80d9e57f9cfe93",
+  "paket_no": 2022232050,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-16"
+}
