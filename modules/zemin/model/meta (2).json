@@ -1,0 +1,91 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.3
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.0
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.7,
+      "max": 102.3,
+      "medyan": 30.5
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 38.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 20.9,
+      "max": 170.2,
+      "medyan": 86.8
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.8690476190476191,
+    "recall_pozitif": 0.875,
+    "precision_pozitif": 0.7777777777777778
+  },
+  "taban": {
+    "accuracy": 0.6507936507936508,
+    "recall_pozitif": 0.0,
+    "precision_pozitif": 0.0
+  },
+  "algoritma": "Lojistik regresyon",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder(handle_unknown='ignore') + StandardScaler",
+    "cv": "GroupKFold(5) [sondaj_no]",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  },
+  "n_egitim": 252,
+  "sinirlar": [
+    "Eğitim setindeki yaklaşık 300 satırlık sondaj verisinin ve yerel yeraltı suyu/ivme koşullarının dışına çıkan sahalarda veya uç derinlik, yeraltı su seviyesi (gwt_m) ve düzeltilmiş SPT (N1_60) değerlerinde tahminler güvenilir olmayabilir.",
+    "Model yalnızca PGA_g, derinlik_m, gwt_m, N1_60, ince_dane_yuzde ve sigma_v_eff_kPa girdi sütunlarını kullanır; deprem süresi/frekans içeriği, tabaka süreksizliği veya ince danelerin plastisite özellikleri gibi saha detaylarını dikkate almadığı için sınır durumlarda yanıltabilir."
+  ],
+  "veri_ozeti": "27480d2736cf351edb94c2fb1db17336cd276937014f73382b395074beca9e4e",
+  "paket_no": 2022232050,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-16"
+}
