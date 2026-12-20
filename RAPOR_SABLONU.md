@@ -5,7 +5,6 @@
 **Streamlit uygulama bağlantısı:** https://projesuretahminaraci-lsgg7ypg98s6sqgc39zcce.streamlit.app  
 **Tamamlanan modüller:** maliyet, sure, sehim, hasar, zemin, enerji (örnek modül)
 
-## Her modül için (tamamladığınız her modülde bu bölümü çoğaltın)
 
 ### Modül: maliyet
 
