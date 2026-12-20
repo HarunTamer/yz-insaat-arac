@@ -2,7 +2,7 @@
 
 **Ad Soyad:** Harun Tamer Karacan  
 **GitHub deposu:** https://github.com/HarunTamer/yz-insaat-arac  
-**Streamlit uygulama bağlantısı:** https://projesuretahminaraci-lsgg7ypg98s6sqgc39zcce.streamlit.app  
+**Streamlit uygulama bağlantısı:** https://yz-insaat-arac-643bnwsjfkmenvja4gbch9.streamlit.app
 **Tamamlanan modüller:** maliyet, sure, sehim, hasar, zemin, enerji (örnek modül)
 
 
